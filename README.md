@@ -1,8 +1,9 @@
-# android_kernel_meizu_m2392-millet
+# cmillet (clean-millet)
 
 Clean-room Linux 6.18 GKI kernel implementation of Xiaomi HyperOS Millet
-background process freezer monitoring (`NETLINK_MILLET`, protocol 31) for
-Meizu 20 INFINITY (`m2392`).
+background process freezer monitoring (`NETLINK_MILLET`, protocol 31).
+
+Repository: <https://github.com/lhf1a/cmillet>
 
 ## Architecture
 
@@ -22,6 +23,13 @@ without modifying core kernel drivers (`binder.c`, `signal.c`, `net/`):
 - `kernel/millet_hs.c`: Handshake / `nLoopOnce` loopback handler (`HANDSHK_TYPE`).
 
 ## Kernel Integration
+
+Clone or symlink this repository as `Millet/` at the kernel source root
+(with `drivers/millet -> ../Millet/kernel`):
+
+```sh
+git clone https://github.com/lhf1a/cmillet.git Millet
+```
 
 Disabled by default (`CONFIG_MILLET=n`). Enable via `m2392_millet.config`
 (`CONFIG_MILLET=y`) when building HyperOS full images.
